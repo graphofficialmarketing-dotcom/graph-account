@@ -45,7 +45,7 @@ button:disabled{opacity:.5;cursor:default}
 .tot{position:relative;z-index:2;background:var(--soft);margin:12px -10px 0;padding:10px;font-weight:700;border-radius:6px}
 /* นับเงิน */
 .den{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px}
-.den div{display:grid;grid-template-columns:72px 1fr 100px;gap:8px;align-items:center}
+.den .hint{grid-column:1/-1;margin:4px 0 0}.den div{display:grid;grid-template-columns:72px 1fr 100px;gap:8px;align-items:center}
 .sumline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px}
 .exp{display:grid;grid-template-columns:2fr 1fr 44px;gap:8px;margin-bottom:8px}
 .exp button{padding:0;font-size:20px}
@@ -234,8 +234,8 @@ const nInput = (id, label, int) => { const e = el('input', { id, className: 'n',
 function build() {
   for (const [box, name] of [['float', 'เงินทอน'], ['count', 'Actual']]) {
     $(box).replaceChildren(...DEN.map(d => el('div', {}, el('span', { className: 'num', textContent: d.toLocaleString('en-US') + ' ×' }), nInput(`${box}_${d}`, `${name} ${d} บาท จำนวน`, true), el('span', { className: 'num', id: `${box}_${d}_t` }))),
-      el('div', {}, el('span', { className: 'num', textContent: 'สตางค์' }), nInput(`${box}_coin`, `${name} เศษสตางค์ เป็นบาท`), el('span', { className: 'num', id: `${box}_coin_t` })),
-      el('div', {}, el('strong', { textContent: 'Coin', className: 'num' }), el('span', { className: 'hint', textContent: 'รวมเหรียญ 10, 5, 2, 1 และสตางค์' }), el('strong', { className: 'num', id: `${box}_coins` })));
+      el('div', {}, el('strong', { className: 'num', textContent: 'Coin' }), nInput(`${box}_coin`, `${name} Coin ยอดเงินเหรียญ เป็นบาท`), el('span', { className: 'num', id: `${box}_coin_t` })),
+      el('p', { className: 'hint', id: `${box}_coins` }));
   }
   const out = []; let g = '';
   for (const [k, grp, name] of CH) {
@@ -286,7 +286,10 @@ function calc() {
   const den = b => {
     let all = 0, coins = 0;
     for (const d of [...DEN, 'coin']) { const e = $(`${b}_${d}`), s = d === 'coin' ? sat(e) : num(e) * d * 100; put($(`${b}_${d}_t`), s); all += s; if (d === 'coin' || d <= 10) coins += s; }
-    put($(`${b}_coins`), coins); return all;
+    const lump = sat($(`${b}_coin`)), each = coins - lump;
+    $(`${b}_coins`).textContent = lump && each ? `กรอกเหรียญไว้ทั้งสองแบบ: แยกเหรียญ ${fmt(each)} + Coin ${fmt(lump)} ระบบจะบวกรวมกัน เช็กว่าไม่ได้นับซ้ำ` : 'Coin ใส่เป็นยอดเงินรวม (บาท) ใช้แทนการนับเหรียญ 10, 5, 2, 1 ทีละชนิดได้';
+    $(`${b}_coins`).style.cssText = lump && each ? 'color:#111;font-weight:600' : '';
+    return all;
   };
   t.opening = den('float'); t.actual = den('count');
   put($('openingT'), t.opening); put($('actualT'), t.actual);
@@ -495,8 +498,8 @@ async function drawSheet(p, info) {
     const x = M + n * 520, o = p[b], row = (i, d, X) => { text(d.toLocaleString('en-US') + ' ×', X, y + 18 + i * 36, 'right'); text(o[d] || '-', X + 52, y + 18 + i * 36, 'right'); text('= ' + (o[d] ? (o[d] * d).toLocaleString('en-US') : '-'), X + 64, y + 18 + i * 36); };
     text(t, x, y + 18, 'left', 1);
     DEN.filter(d => d >= 5).forEach((d, i) => row(i, d, x + 162)); DEN.filter(d => d < 5).forEach((d, i) => row(i, d, x + 370));
-    const coin = DEN.filter(d => d <= 10).reduce((a, d) => a + d * 100 * (o[d] || 0), Math.round((o.coin || 0) * 100));
-    text('Coin = ' + fmt(coin), x + 330, y + 18 + 2 * 36, 'left', 0, 180); text(sum, x + 330, y + 18 + 4 * 36, 'left', 1); text('= ' + fmt(tot), x + 330, y + 18 + 5 * 36, 'left', 1, 180, 27);
+    const coin = Math.round((o.coin || 0) * 100);
+    text('Coin = ' + (coin ? fmt(coin) : '-'), x + 330, y + 18 + 2 * 36, 'left', 0, 180); text(sum, x + 330, y + 18 + 4 * 36, 'left', 1); text('= ' + fmt(tot), x + 330, y + 18 + 5 * 36, 'left', 1, 180, 27);
   });
   text(`เลขที่ ${info.id}` + (info.rev > 1 ? `  แก้ไขครั้งที่ ${info.rev}` : '') + `  สลิป ${info.slips} ไฟล์` + (LIVE ? '' : '  (ตัวอย่าง ไม่ได้บันทึกจริง)'), M, c.height - 34, 'left', 0, xs[7] - M, 19);
   return c.toDataURL('image/png');
