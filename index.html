@@ -136,10 +136,10 @@ pre{white-space:pre-wrap;font:inherit;background:#f4f4f4;padding:14px;border-rad
    <div><dt>Balance <small>เงินทอน + Cash − ค่าใช้จ่าย</small></dt><dd class="num" id="rExp"></dd></div>
    <div><dt>Actual <small>เงินสดที่นับได้</small></dt><dd class="num" id="rAct"></dd></div>
    <div><dt>+/− <small id="rDiffL"></small></dt><dd class="num big" id="rDiff"></dd></div>
-   <div><dt><label for="outoff">Out off</label> <small>ยอดที่ตัดออกของวัน</small></dt><dd><input class="n" id="outoff" inputmode="decimal" placeholder="0.00"></dd></div>
+   <div><dt><label for="outoff">Out off</label> <small id="outL"></small></dt><dd><input class="n" id="outoff" inputmode="decimal" placeholder="0.00"></dd></div>
    <div><dt>Balance <small>คงเหลือ ยกไปเป็นเงินทอนวันถัดไป</small></dt><dd class="num big" id="rClose"></dd></div>
   </dl>
-  <p style="margin-top:12px"><button type="button" id="autoOut">ตัดยอดให้เหลือเท่าเงินทอนตั้งต้น</button></p>
+  <p style="margin-top:12px"><button type="button" id="autoOut" hidden>ใช้ยอด Cash</button></p>
  </section>
  <section>
   <h2>แนบสลิป</h2>
@@ -269,9 +269,9 @@ function fill(p) {
   for (const [k] of CH) for (const f of ['n', 'amt']) $(`${f}_${k}`).value = ((p.ch || {})[k] || {})[f] || '';
   $('exps').replaceChildren();
   (p.exp && p.exp.length ? p.exp : [{ name: 'ตัดยอดซื้อของ' }, {}, {}]).forEach(addExp);
-  $('outoff').value = p.outoff || ''; $('note').value = p.note || ''; strokes = []; drawSign();
+  $('outoff').value = p.outoff || ''; outOwn = !!p.outoff && Number(p.outoff) !== Number(((p.ch || {}).cash || {}).amt || 0); $('note').value = p.note || ''; strokes = []; drawSign();
 }
-let T = {};
+let T = {}, outOwn = false; // outOwn: พนักงานแก้ Out off เอง ไม่ตามยอด Cash
 function calc() {
   const t = { bills: 0, net: 0, groups: {}, exp: 0 };
   for (const [k, g] of CH) {
@@ -289,7 +289,9 @@ function calc() {
   t.opening = den('float'); t.actual = den('count');
   put($('openingT'), t.opening); put($('actualT'), t.actual);
   t.expected = t.opening + (t.groups.Cash || 0) - t.exp;
-  t.diff = t.actual - t.expected; t.outoff = sat($('outoff')); t.closing = t.actual - t.outoff;
+  t.diff = t.actual - t.expected; const cash = t.groups.Cash || 0;
+  if (!outOwn) $('outoff').value = cash ? fmt(cash) : '';
+  t.outoff = sat($('outoff')); $('autoOut').hidden = !outOwn; $('outL').textContent = outOwn ? `แก้เอง (ยอด Cash คือ ${fmt(cash)})` : 'ตัดยอดเท่ากับยอด Cash อัตโนมัติ'; t.closing = t.actual - t.outoff;
   put($('rExp'), t.expected); put($('rAct'), t.actual); putDiff($('rDiff'), t.diff); put($('rClose'), t.closing);
   $('rDiffL').textContent = t.diff ? (t.diff < 0 ? 'เงินขาด' : 'เงินเกิน') + ' ต้องอธิบายใน Note' : 'เงินตรง';
   put($('bNet'), t.net); putDiff($('bDiff'), t.diff);
@@ -553,7 +555,9 @@ $('copy').onclick = async () => {
 };
 $('again').onclick = () => { $('done').hidden = true; $('copy').textContent = 'คัดลอกเป็นข้อความ'; $('date').focus(); };
 $('addExp').onclick = () => { addExp(); $('exps').lastChild.querySelector('input').focus(); changed(); };
-$('autoOut').onclick = () => { $('outoff').value = fmt(Math.max(0, T.actual - T.opening)); changed(); };
+$('autoOut').onclick = () => { outOwn = false; changed(); };
+$('outoff').addEventListener('input', () => { outOwn = true; });
+$('outoff').addEventListener('change', () => { const e = $('outoff'); if (!raw(e.value) || sat(e) === (T.groups.Cash || 0) && !e.classList.contains('err')) { outOwn = false; changed(); } });
 $('clear').onclick = e => {
   const b = e.target;
   if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'กดอีกครั้งเพื่อยืนยันการล้าง'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'ล้างข้อมูลที่กรอก'; }, 4000); return; }
