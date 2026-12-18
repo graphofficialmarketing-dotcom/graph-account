@@ -63,15 +63,11 @@ dd{margin:0}dt small{display:block;color:var(--mut);font-size:14px}
 .drop small{font-weight:400;color:var(--mut);font-size:14px}
 .drop:focus-within{outline:3px solid #111;outline-offset:2px}
 #files{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0}
-.slips{max-height:560px;overflow-y:auto;border-top:1px solid var(--line);margin-top:8px}
-.slip{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.1fr) 44px;gap:8px;align-items:center;padding:6px 3px;border-bottom:1px solid var(--line)}
-.slip>button{padding:0;font-size:20px}.slip .pic{width:52px;height:52px;overflow:hidden;font-size:13px}
-.slip .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.slip small{grid-column:2/-1;margin-top:-6px;font-size:13px;color:var(--mut)}.slip.chk small{color:var(--ink);font-weight:700}.slip.chk input{border:3px solid var(--ink)}
-.slips.only .slip:not(.chk){display:none}
-#rec{width:100%;border-collapse:collapse;margin-top:14px}#rec th,#rec td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-#rec th:first-child,#rec td:first-child{text-align:left}#rec th{font-size:14px}#rec td.neg{text-decoration:underline;text-underline-offset:4px}
-#view img{display:block;width:100%;height:auto}
+.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
+.slip{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13px}
+.slip img,.slip .pdf{display:grid;place-items:center;width:100%;height:120px;object-fit:cover;background:#eee;font-weight:700}
+.slip span{display:block;padding:4px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slip button{position:absolute;top:4px;right:4px;width:44px;height:44px;padding:0;font-size:20px;line-height:1}
 footer{position:sticky;bottom:0;background:var(--ink);color:#fff;padding-block:10px}
 footer .w{display:flex;gap:20px;align-items:center}
 footer div div{line-height:1.25}footer small{font-size:13px;color:#d0d0d0;display:block}
@@ -153,12 +149,6 @@ pre{white-space:pre-wrap;font:inherit;background:#f4f4f4;padding:14px;border-rad
   <label class="drop" id="drop"><span>แตะเพื่อถ่ายรูปหรือเลือกไฟล์<br><small>เลือกพร้อมกันได้หลายไฟล์ สูงสุด 300 ไฟล์ต่อครั้ง เป็นรูปหรือ PDF</small></span><input type="file" id="files" accept="image/*,application/pdf" multiple></label>
   <p class="msg" id="slipMsg" hidden></p>
   <p id="slipN" role="status" style="margin:12px 0 0;font-weight:600"></p>
-  <p class="msg" id="ocrMsg" hidden></p>
-  <div id="recBox" hidden>
-   <table id="rec"><thead><tr><th>เทียบยอดสลิป</th><th>ในใบ</th><th>สลิปรวม</th><th>ต่าง</th></tr></thead><tbody></tbody></table>
-   <p class="hint" style="margin-top:8px">ระบบอ่านยอดจากรูปให้ อาจอ่านผิดได้ แตะรูปเพื่อดูแล้วแก้ตัวเลขได้ ถ้ามีทั้งใบย่อยและใบรวมของ EDC ให้เลือก “ไม่นับ” ที่ใบย่อย</p>
-   <div class="act" style="justify-content:flex-start;margin:0"><button type="button" id="slipOnly" aria-pressed="false">ดูเฉพาะใบที่ต้องเช็ก</button><button type="button" id="slipStop" hidden>หยุดอ่าน กรอกยอดเอง</button></div>
-  </div>
   <div class="slips" id="slips"></div>
  </section>
  <section>
@@ -183,8 +173,6 @@ pre{white-space:pre-wrap;font:inherit;background:#f4f4f4;padding:14px;border-rad
  <div><small>เงินสด +/−</small><strong class="num" id="bDiff"></strong></div>
  <button type="button" id="send">ตรวจทานและส่ง</button>
 </div></footer>
-
-<dialog id="view" aria-label="รูปสลิป"><img id="viewImg" alt="รูปสลิปขนาดใหญ่"><div class="act"><button type="button" class="p" id="viewX">ปิด</button></div></dialog>
 
 <dialog id="dlg" aria-labelledby="dlgT">
  <h2 id="dlgT">ตรวจทานก่อนส่ง</h2>
@@ -315,7 +303,6 @@ function calc() {
   const pv = ctx && ctx.prev, gap = pv ? t.opening - Math.round(pv.closing * 100) : 0;
   show('prevMsg', pv && `Balance คงเหลือจาก ${thDate(pv.date)} คือ ${fmt(Math.round(pv.closing * 100))}` + (t.opening && gap ? ` เงินทอนที่นับต่างไป ${sgn(gap)}` : ''), t.opening && gap);
   T = t;
-  drawRecon(); slipCount();
 }
 
 /* ---- ลายเซ็น: เก็บเป็นเส้น พิกัดเทียบกับความกว้างกรอบ ---- */
@@ -373,7 +360,6 @@ $('openForm').onsubmit = async ev => {
     ctx = { shop, date, ...r };
     clearSlips(); subId = newId();
     const draft = store(dkey());
-    olds = ((r.data && r.data.slip) || []).map(o => ({ old: true, sent: true, name: o.f, f: o.f, g: o.g, amt: o.amt, own: o.own, st: 'ok' })); drawSlips();
     fill(draft || r.data);
     const m = [];
     if (r.status) m.push(`วันนี้เคยส่งแล้ว สถานะ: ${r.status}` + (r.comment ? ` ความเห็นบัญชี: ${r.comment}` : '') + ' แก้ตัวเลขแล้วส่งใหม่ได้ ระบบจะใช้ข้อมูลครั้งล่าสุด');
@@ -387,93 +373,16 @@ $('openForm').onsubmit = async ev => {
 };
 
 /* ---- สลิป ---- */
-let olds = []; // สลิปที่ส่งไว้แล้วในครั้งก่อน (มีแต่ยอด ไม่มีรูปในเครื่อง)
-function clearSlips() { slips.forEach(s => s.url && URL.revokeObjectURL(s.url)); slips = []; olds = []; ocrDead = false; show('ocrMsg', ''); drawSlips(); }
-const MAX = 300, EXP = 'ค่าใช้จ่าย', SKIP = 'ไม่นับ';
-const kinds = () => [...new Set(CH.map(c => c[1]))].filter(g => g !== 'Cash').concat(EXP, SKIP);
-const allSlips = () => [...olds, ...slips];
-const needs = s => s.g !== SKIP && (s.st === 'check' || s.st === 'none' || s.amt === '' && s.st !== 'wait');
-const why = s => s.st === 'wait' ? 'กำลังอ่านยอด…' : s.g === SKIP ? 'ไม่นับรวม' : s.amt === '' ? 'อ่านยอดไม่ได้ กรุณากรอก' : s.st === 'check' ? 'อ่านได้ไม่ชัด กรุณาเช็ก' : s.st === 'own' ? 'แก้ยอดเอง' : s.old ? 'ส่งไว้แล้วครั้งก่อน' : 'อ่านจากรูป';
-let slipSeq = 0;
+function clearSlips() { slips.forEach(s => s.url && URL.revokeObjectURL(s.url)); slips = []; drawSlips(); }
+const MAX = 300;
 function tile(s) {
-  const id = 'sl' + (++slipSeq);
-  const pic = el('button', { type: 'button', className: 'pic', disabled: !s.blob }, s.url ? el('img', { src: s.url, alt: '' }) : s.old ? 'ส่งแล้ว' : s.mime === 'application/pdf' ? 'PDF' : 'รูป');
-  pic.setAttribute('aria-label', 'ดู ' + s.name);
-  pic.onclick = () => { const u = URL.createObjectURL(s.blob); if (s.mime === 'application/pdf') { open(u); return; } $('viewImg').src = u; $('view').onclose = () => URL.revokeObjectURL(u); $('view').showModal(); };
-  const amt = nInput(id, 'ยอดสลิป ' + s.name), g = el('select', {}, ...kinds().map(k => el('option', { value: k, textContent: k })));
-  g.setAttribute('aria-label', 'ช่องทางของ ' + s.name);
   const x = el('button', { type: 'button', textContent: '×', hidden: s.sent }); x.setAttribute('aria-label', 'ลบ ' + s.name);
-  const t = el('div', { className: 'slip' }, pic, amt, g, x, el('small'));
-  s.show = () => { if (document.activeElement !== amt) amt.value = s.amt === '' ? '' : fmt(Math.round(s.amt * 100)); g.value = s.g; t.classList.toggle('chk', needs(s)); t.lastChild.textContent = why(s); };
-  amt.oninput = () => { const v = raw(amt.value); s.st = 'own'; s.amt = v && good(v) ? Number(v) : ''; };
-  amt.onblur = () => s.show();
-  g.onchange = () => { s.g = g.value; s.gOwn = true; s.show(); changed(); };
-  x.onclick = () => { if (s.url) URL.revokeObjectURL(s.url); slips = slips.filter(o => o !== s); t.remove(); slipCount(); calc(); };
-  s.show();
+  const t = el('div', { className: 'slip' }, s.url ? el('img', { src: s.url, alt: '' }) : el('div', { className: 'pdf', textContent: s.mime === 'application/pdf' ? 'PDF' : 'รูป' }), el('span', { textContent: s.name }), x);
+  x.onclick = () => { if (s.url) URL.revokeObjectURL(s.url); slips = slips.filter(o => o !== s); t.remove(); slipCount(); };
   return t;
 }
-function slipCount() {
-  const w = slips.filter(s => s.st === 'wait').length, n = allSlips().filter(needs).length;
-  $('slipN').textContent = [slips.length && `เลือกแล้ว ${slips.length} ไฟล์`, w && `กำลังอ่านยอด เหลือ ${w} ใบ`, n && `ต้องเช็ก ${n} ใบ`].filter(Boolean).join(' · ');
-  $('slipStop').hidden = !w;
-}
-function drawSlips() { $('slips').replaceChildren(...allSlips().map(tile)); slipCount(); }
-/* เทียบยอดรวมสลิปกับยอดในใบ แยกตามช่องทาง */
-function recon() {
-  const m = new Map(), all = allSlips();
-  for (const k of kinds()) if (k !== SKIP) m.set(k, { k, n: 0, sum: 0, blank: 0, want: k === EXP ? T.exp : T.groups[k] || 0 });
-  for (const s of all) { const o = m.get(s.g); if (o) { o.n++; if (s.amt === '') o.blank++; else o.sum += Math.round(s.amt * 100); } }
-  return all.length ? [...m.values()].filter(o => o.n || (o.k === 'Promptpay' && o.want)) : [];
-}
-function drawRecon() {
-  const q = recon();
-  $('recBox').hidden = !allSlips().length;
-  $('rec').tBodies[0].replaceChildren(...q.map(o => { const d = el('td'); putDiff(d, o.sum - o.want); return el('tr', {}, el('td', { textContent: `${o.k} (${o.n} ใบ)` }), el('td', { textContent: fmt(o.want) }), el('td', { textContent: fmt(o.sum) }), d); }));
-}
-$('slipOnly').onclick = () => { const on = $('slips').classList.toggle('only'); $('slipOnly').setAttribute('aria-pressed', on); $('slipOnly').textContent = on ? 'ดูทุกใบ' : 'ดูเฉพาะใบที่ต้องเช็ก'; };
-$('viewX').onclick = () => $('view').close();
-
-/* ---- อ่านยอดจากรูป: ทำในเครื่องผู้ใช้ ไม่ส่งรูปไปบริการอื่น ---- */
-let ocrLib, ocrRun = false, ocrDead = false;
-const loadOcr = () => ocrLib = ocrLib || new Promise((ok, no) => { const x = el('script', { src: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', onload: () => ok(window.Tesseract), onerror: () => { ocrLib = null; no(new Error('โหลดตัวอ่านไม่ได้')); } }); document.head.append(x); });
-function parseSlip(d) {
-  const c = [];
-  for (const w of d.words || []) for (const m of w.text.match(/\d[\d,]*\.\d{2}(?!\d)/g) || []) { const v = Number(m.replace(/,/g, '')); if (v > 0 && v < 1e7) c.push({ v, c: w.confidence, ok: /^\d{1,3}(,\d{3})*\.\d\d$|^\d+\.\d\d$/.test(m) }); }
-  c.sort((a, b) => b.v - a.v || b.c - a.c);
-  const t = d.text || '', edc = /SETTLEMENT|BATCH|\bTID\b|\bMID\b|TERMINAL|MASTER ?CARD/i.test(t), lm = /LINE ?MAN/i.test(t);
-  return { amt: c[0] ? c[0].v : '', sure: !!c[0] && c[0].c >= 75 && c[0].ok, g: edc ? (lm ? 'Line man EDC' : 'Bank EDC') : lm || /\bGRAB|PANDA|SHOPEE/i.test(t) ? 'Delivery' : 'Promptpay' };
-}
-async function readSlips() {
-  if (ocrRun) return;
-  if (ocrDead) { for (const s of slips) if (s.st === 'wait') { s.st = 'none'; s.show(); } return; }
-  ocrRun = true;
-  const next = () => slips.find(s => s.st === 'wait' && !s.busy), ws = [];
-  try {
-    const lib = await loadOcr();
-    await Promise.all(Array.from({ length: (navigator.hardwareConcurrency || 2) >= 4 ? 2 : 1 }, async () => {
-      const w = await lib.createWorker('eng'); ws.push(w);
-      for (let s; (s = next());) {
-        s.busy = true;
-        let o = null;
-        try { o = parseSlip((await w.recognize(s.blob)).data); } catch (e) { /* อ่านใบนี้ไม่ได้ ให้กรอกเอง */ }
-        s.busy = false;
-        if (s.st !== 'wait') continue; // พนักงานกรอกเองไปแล้ว
-        if (o) { s.amt = o.amt; if (!s.gOwn && kinds().includes(o.g)) s.g = o.g; }
-        s.st = o && o.amt !== '' ? (o.sure ? 'ok' : 'check') : 'none';
-        if (slips.includes(s)) { s.show(); slipCount(); calc(); }
-      }
-    }));
-  } catch (e) {
-    console.error(e);
-    for (const s of slips) if (s.st === 'wait') { s.st = 'none'; s.show(); }
-    ocrDead = true; if (slips.length) show('ocrMsg', 'อ่านยอดจากรูปอัตโนมัติไม่ได้ในเครื่องนี้ กรอกยอดเองได้ หรือส่งต่อได้ตามปกติ');
-  }
-  ws.forEach(w => w.terminate()); ocrRun = false; slipCount();
-  if (next()) readSlips();
-}
-$('slipStop').onclick = () => { for (const s of slips) if (s.st === 'wait') { s.st = 'none'; s.show(); } slipCount(); };
-const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif', 'application/pdf': 'pdf' };
-const slipData = () => allSlips().map(s => ({ f: s.f || `slip_${subId}_${String(s.n).padStart(3, '0')}.${EXT[s.mime]}`, g: s.g, amt: s.amt, own: s.st === 'own' || !!s.own }));
+function slipCount() { $('slipN').textContent = slips.length ? `เลือกแล้ว ${slips.length} ไฟล์` : ''; }
+function drawSlips() { $('slips').replaceChildren(...slips.map(tile)); slipCount(); }
 const MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'application/pdf'];
 async function shrink(f) { // ย่อรูปให้ส่งเร็วแต่ยังอ่านตัวเลขได้ และทำภาพย่อแยกเพื่อไม่ให้มือถือหน่วง
   const url = URL.createObjectURL(f);
@@ -505,14 +414,14 @@ async function addFiles(list) {
       if (f.type.startsWith('image/')) { try { [b, th] = await shrink(f); } catch (e) { /* เบราว์เซอร์เปิดรูปนี้ไม่ได้ ส่งไฟล์เดิม */ } }
       if (ctx !== me) return;
       if (!MIMES.includes(b.type) || b.size > 10e6) { bad.push(f.name); continue; }
-      const s = { key, name: f.name, blob: b, mime: b.type, url: th ? URL.createObjectURL(th) : '', sent: false, g: 'Promptpay', amt: '', st: b.type === 'application/pdf' ? 'none' : 'wait' };
-      slips.push(s); $('slips').append(tile(s)); slipCount(); if (s.st === 'wait') readSlips();
+      const s = { key, name: f.name, blob: b, mime: b.type, url: th ? URL.createObjectURL(th) : '', sent: false };
+      slips.push(s); $('slips').append(tile(s)); slipCount();
     }
     const m = [];
     if (dup) m.push(`ข้ามไฟล์ที่เลือกซ้ำ ${dup} ไฟล์`);
     if (bad.length) m.push(`แนบไม่ได้ ${bad.length} ไฟล์ (ต้องเป็นรูปหรือ PDF ไม่เกิน 10 MB และไม่เกิน ${MAX} ไฟล์ต่อครั้ง): ` + bad.slice(0, 5).join(', ') + (bad.length > 5 ? ' …' : ''));
     show('slipMsg', m.join(' · '), bad.length);
-  } finally { adding--; calc(); }
+  } finally { adding--; }
 }
 async function sendSlips(step) { // ส่งพร้อมกัน 4 ไฟล์ ไฟล์ที่พลาดลองใหม่เอง ไฟล์ที่ส่งแล้วไม่ส่งซ้ำ
   const { shop, date } = ctx, todo = slips.filter(s => !s.sent);
@@ -548,8 +457,8 @@ async function drawSheet(p, info) {
   font(0); const note = []; let ln = '';
   for (const ch of (p.note || '-').replace(/\s+/g, ' ')) { if (g.measureText(ln + ch).width > xs[7] - M - 110) { note.push(ln); ln = ''; } ln += ch; }
   note.push(ln);
-  const rec = recon(), signH = 130, noteH = note.length * 32 + 10;
-  c.width = W; c.height = 78 + R * 2 + 20 + R * 2 + R * (1 + CH.length + 1 + exp.length + 1 + 5) + noteH + signH + 24 + 36 * 8 + 60 + rec.length * 32;
+  const signH = 130, noteH = note.length * 32 + 10;
+  c.width = W; c.height = 78 + R * 2 + 20 + R * 2 + R * (1 + CH.length + 1 + exp.length + 1 + 5) + noteH + signH + 24 + 36 * 8 + 60;
   g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = g.strokeStyle = '#000'; g.textBaseline = 'middle';
   const line = (x, y, X, Y, w = 1.5) => { g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); };
   const text = (t, x, y, al = 'left', b = 0, max, z) => { font(b, z); g.textAlign = al; g.fillText(String(t), x, y, max); };
@@ -592,8 +501,7 @@ async function drawSheet(p, info) {
     const coin = Math.round((o.coin || 0) * 100);
     text('Coin = ' + (coin ? fmt(coin) : '-'), x + 330, y + 18 + 2 * 36, 'left', 0, 180); text(sum, x + 330, y + 18 + 4 * 36, 'left', 1); text('= ' + fmt(tot), x + 330, y + 18 + 5 * 36, 'left', 1, 180, 27);
   });
-  text(`เลขที่ ${info.id}` + (info.rev > 1 ? `  แก้ไขครั้งที่ ${info.rev}` : '') + `  สลิป ${info.slips} ไฟล์` + (LIVE ? '' : '  (ตัวอย่าง ไม่ได้บันทึกจริง)'), M, c.height - 34 - rec.length * 32, 'left', 0, xs[7] - M, 19);
-  rec.forEach((o, i) => text(`เทียบสลิป ${o.k} ${o.n} ใบ  รวม ${fmt(o.sum)}  ในใบ ${fmt(o.want)}  ต่าง ${sgn(o.sum - o.want)}` + (o.blank ? `  ไม่มียอด ${o.blank} ใบ` : ''), M, c.height - 2 - (rec.length - i) * 32, 'left', o.sum !== o.want, xs[7] - M, 21));
+  text(`เลขที่ ${info.id}` + (info.rev > 1 ? `  แก้ไขครั้งที่ ${info.rev}` : '') + `  สลิป ${info.slips} ไฟล์` + (LIVE ? '' : '  (ตัวอย่าง ไม่ได้บันทึกจริง)'), M, c.height - 34, 'left', 0, xs[7] - M, 19);
   return c.toDataURL('image/png');
 }
 $('saveImg').onclick = () => { const a = el('a', { href: $('sheet').src, download: $('sheet').dataset.name }); document.body.append(a); a.click(); a.remove(); };
@@ -601,7 +509,6 @@ $('saveImg').onclick = () => { const a = el('a', { href: $('sheet').src, downloa
 /* ---- ตรวจทานและส่ง ---- */
 function problem() {
   if (adding) return [$('files'), 'กำลังเตรียมไฟล์สลิป กรุณารอสักครู่'];
-  if (slips.some(s => s.st === 'wait')) return [$('slipStop'), 'กำลังอ่านยอดจากสลิป รอสักครู่ หรือกดหยุดอ่านแล้วกรอกเอง'];
   const e = $('form').querySelector('input.err');
   if (e) return [e, 'มีตัวเลขที่อ่านไม่ได้ กรุณาแก้ช่องสีแดง'];
   for (const [n, a] of expRows()) if (!n.value.trim() && sat(a)) return [n, 'กรุณาระบุชื่อรายการค่าใช้จ่าย'];
@@ -612,7 +519,7 @@ function problem() {
   if (!signed()) return [$('sign'), 'กรุณาเซ็นชื่อในกรอบ'];
 }
 const lines = n => [['ยอดขายรวม', fmt(T.net)], ['จำนวนบิล', T.bills.toLocaleString('en-US')], ...Object.entries(T.groups).filter(([, v]) => v).map(([k, v]) => [k, fmt(v)]),
-  ['ค่าใช้จ่าย', fmt(T.exp)], ['เงินสดที่ควรมี', fmt(T.expected)], ['เงินสดนับจริง', fmt(T.actual)], ['+/−', sgn(T.diff)], ['Out off', fmt(T.outoff)], ['Balance คงเหลือ', fmt(T.closing)], ['สลิป', n + ' ไฟล์'], ...recon().map(o => [`สลิป ${o.k} ${o.n} ใบ`, `${fmt(o.sum)} (ต่าง ${sgn(o.sum - o.want)})` + (o.blank ? ` ไม่มียอด ${o.blank} ใบ` : '')])];
+  ['ค่าใช้จ่าย', fmt(T.exp)], ['เงินสดที่ควรมี', fmt(T.expected)], ['เงินสดนับจริง', fmt(T.actual)], ['+/−', sgn(T.diff)], ['Out off', fmt(T.outoff)], ['Balance คงเหลือ', fmt(T.closing)], ['สลิป', n + ' ไฟล์']];
 $('send').onclick = () => {
   calc();
   const p = problem();
@@ -632,7 +539,7 @@ $('dlgYes').onclick = async () => {
     const { shop, date } = ctx;
     await sendSlips(step);
     step('กำลังบันทึกยอด', slips.length);
-    const r = await rpc('api_submit', shop, date, subId, { ...read(), slip: slipData(), sign: signPng().split(',')[1] });
+    const r = await rpc('api_submit', shop, date, subId, { ...read(), sign: signPng().split(',')[1] });
     clearTimeout(tm); store(dkey(), null);
     $('doneT').textContent = LIVE ? 'ส่งให้บัญชีเรียบร้อย' : 'ตัวอย่างหน้าส่งสำเร็จ (ไม่ได้บันทึกจริง)';
     $('doneS').textContent = [`Daily Record ${shop} ${thDate(date)}` + (r.rev > 1 ? ` (แก้ไขครั้งที่ ${r.rev})` : ''), ...lines(r.slips).map(x => x.join(': ')), 'Note: ' + ($('note').value.trim() || '-'), 'ลงชื่อ: เซ็นแล้ว', 'เลขที่: ' + r.id].join('\n');
