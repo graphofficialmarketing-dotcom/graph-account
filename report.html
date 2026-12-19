@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายงานสรุปยอดขาย</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="128x128" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--ink:#1d1d1b;--mut:#6b6a66;--line:#e4e2dc;--acc:#3d6352;--soft:#eeece6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+aside{background:#0d0d0d;color:#fff;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside img{display:block;width:120px;height:auto;margin:2px 8px 26px}
+aside nav{display:grid;gap:4px}
+aside a{display:block;color:#e8e8e8;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px}
+aside a:hover{background:#1f1f1f}aside a.on{background:#fff;color:#111;font-weight:600}
+aside p{color:#9a9a9a;font-size:13px;margin:26px 14px 0;line-height:1.5}
+main{padding:16px;display:grid;gap:16px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px}h2{font-size:19px;line-height:1.3;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.pills,.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pills{margin-bottom:10px}
+button,select,input{font:inherit;color:var(--ink)}
+.pill{min-height:36px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;cursor:pointer}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+select,input[type=date]{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.btn{min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:500;cursor:pointer}
+label.ck{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#custom{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+<aside>
+ <img src="data:image/png;base64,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" alt="GRAPH" width="120" height="26">
+ <nav id="nav">
+  <a href="#top" class="on">ภาพรวม</a>
+  <a href="#branches">ยอดขายตามสาขา</a>
+  <a href="#channels">ยอดขายตามช่องทาง</a>
+  <a href="#cash">เงินสดและการนำฝาก</a>
+  <a href="#daily">ตารางรายวัน</a>
+ </nav>
+ <p>ข้อมูลจากไฟล์ รายงานขายประจำวัน ธ.ค. 69<br>1–16 ธันวาคม 2569</p>
+</aside>
+
+<main>
+<section class="card" id="top">
+ <h1>รายงานสรุปยอดขาย</h1>
+ <p class="sub" id="range"></p>
+ <div class="pills" id="per" role="group" aria-label="ช่วงเวลา">
+  <button class="pill" data-p="last">วันล่าสุด</button><button class="pill" data-p="7">7 วัน</button><button class="pill" data-p="all">ทั้งเดือน</button><button class="pill" data-p="wk">จันทร์–อาทิตย์ล่าสุด</button><button class="pill" data-p="cus">กำหนดเอง</button>
+  <span id="custom" hidden><input type="date" id="from" aria-label="ตั้งแต่วันที่"> <span>ถึง</span> <input type="date" id="to" aria-label="ถึงวันที่"></span>
+ </div>
+ <div class="ctl">
+  <select id="shop" aria-label="สาขา"></select>
+  <button class="pill" id="mLine">เส้น</button><button class="pill" id="mBar">แท่งซ้อนตามช่องทาง</button>
+  <label class="ck"><input type="checkbox" id="cum"> ยอดสะสม</label>
+  <button class="btn" id="copy">คัดลอกข้อมูลกราฟ</button>
+  <button class="btn" id="print">พิมพ์ / PDF</button>
+ </div>
+</section>
+
+<style>
+.kpi{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:16px}
+.kpi .card{padding:16px 18px}
+.kpi small{display:block;color:var(--mut);font-size:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .big b{font-size:38px;color:var(--acc)}
+.kpi span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+@media(max-width:900px){.kpi{grid-template-columns:1fr 1fr}.kpi .big{grid-column:1/-1}}
+</style>
+<div class="kpi">
+ <div class="card big"><small>ยอดขายรวม</small><b id="kT"></b><span id="kTs"></span></div>
+ <div class="card"><small>เฉลี่ยต่อวันที่เปิดขาย</small><b id="kA"></b><span id="kAs"></span></div>
+ <div class="card"><small>วันที่ขายสูงสุด</small><b id="kM"></b><span id="kMs"></span></div>
+ <div class="card"><small>เงินสด</small><b id="kC"></b><span id="kCs"></span></div>
+</div>
+
+<style>
+#chart{display:block;width:100%;height:320px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#111;color:#fff;font-size:13px;padding:8px 10px;border-radius:8px;line-height:1.5;z-index:9;max-width:260px}
+</style>
+<section class="card">
+ <h2 id="cT">ยอดขายรายวัน</h2>
+ <p class="sub" id="cS"></p>
+ <svg id="chart" role="img" aria-label="กราฟยอดขายรายวัน"></svg>
+ <div class="leg" id="leg"></div>
+</section>
+<div id="tip" hidden></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media(max-width:1000px){.two{grid-template-columns:1fr}}
+.bars{display:grid;gap:2px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 4px;border-radius:8px;cursor:pointer;background:none;border:0;text-align:left;font-size:15px}
+.bar:hover{background:var(--soft)}.bar.on{background:var(--soft);font-weight:600}
+.bar u{display:block;height:14px;border-radius:4px;background:var(--acc);text-decoration:none}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.bar em small{color:var(--mut);margin-left:6px;font-size:13px}
+.bar .stk{display:flex;height:14px;border-radius:4px;overflow:hidden}.bar .stk u{border-radius:0}
+@media(max-width:560px){.bar{grid-template-columns:1fr auto}.bar .t{grid-column:1/-1}}
+</style>
+<div class="two">
+ <section class="card" id="branches">
+  <h2>ยอดขายตามสาขา</h2>
+  <p class="sub">แตะชื่อสาขาเพื่อดูเฉพาะสาขานั้น</p>
+  <div class="bars" id="bBars"></div>
+ </section>
+ <section class="card" id="channels">
+  <h2>ยอดขายตามช่องทาง</h2>
+  <p class="sub" id="chSub"></p>
+  <div class="bars" id="gBars"></div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:40px;padding-top:8px">แยกละเอียดทุกช่องทาง</summary><div class="bars" id="kBars" style="margin-top:6px"></div></details>
+ </section>
+</div>
+
+<style>
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-weight:600;font-size:13px;position:sticky;top:0;background:#fff}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+#cashT th:nth-child(2){text-align:left}
+td.l,th.l{text-align:left;white-space:normal;min-width:220px}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.flag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft)}
+.flag.w{background:#fbe7c6;color:#6b4300}.flag.r{background:#f6d5cf;color:#7a1f12}.flag.g{background:#dfeae3;color:#25483a}
+.zero{color:#b9b7b1}
+</style>
+<section class="card" id="cash">
+ <h2>เงินสดและการนำฝาก</h2>
+ <p class="sub" id="cashSub"></p>
+ <div class="scroll"><table id="cashT"><thead><tr><th>วันที่</th><th>สาขา</th><th>เงินสด</th><th>นำฝาก</th><th>ส่วนต่าง</th><th class="l">หมายเหตุ</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card" id="daily">
+ <h2 id="dT">ตารางรายวัน</h2>
+ <p class="sub">ยอดแยกตามกลุ่มช่องทาง ตามช่วงเวลาและสาขาที่เลือก</p>
+ <div class="scroll"><table id="dayT"></table></div>
+</section>
+
+<section class="card">
+ <h2>หมายเหตุข้อมูล</h2>
+ <p class="sub" id="foot" style="margin:0"></p>
+</section>
+</main>
+
+<script>
+{
+const D = {"K":["Cash","Bank","Promptpay","VisaCard","MasterCard","Amex","Unionpay","Jcb","Wechat","Alipay","Linepay","TAGTHAI","Grab","Lineman","Shopeefood"],"B":[{"n":"ROAMER BURGER - CLASSIC","b":"ROAMER BURGER","r":{"1":[20000,0,28000,0,0,0,0,0,0,0,0,0,48000,119000,0,20000],"2":[73000,0,3750,0,0,0,0,0,0,0,0,0,31000,0,18000,73000],"3":[122000,0,150000,0,0,0,0,0,0,0,0,0,0,0,0,122000],"4":[83000,0,73000,0,0,0,0,0,0,0,0,0,34500,0,0,83000],"5":[141000,0,38000,0,0,0,0,0,0,0,0,0,28000,68000,0,141000],"6":[53000,0,354750,0,0,0,0,0,0,0,0,0,76000,83000,0,53000],"7":[36000,0,66500,0,0,0,0,0,0,0,0,0,48000,0,0,36000],"8":[0,0,57000,0,0,0,0,0,0,0,0,0,76000,20000,0,0],"9":[111500,0,59000,0,0,0,0,0,0,0,0,0,50000,0,0,111500],"10":[52000,0,129500,0,0,0,0,0,0,0,0,0,28000,20000,0,52000],"11":[0,0,51000,0,0,0,0,0,0,0,0,0,0,0,49000,0],"12":[18000,0,156500,0,0,0,0,0,0,0,0,0,96500,20000,0,18000],"13":[0,0,0,0,0,0,0,0,0,0,0,0,51000,108000,5000,0],"14":[0,0,74000,0,0,0,0,0,0,0,0,0,50000,0,0,0],"15":[191000,0,76000,0,0,0,0,0,0,0,0,0,0,61000,0,null],"16":[56000,0,178250,0,0,0,0,0,0,0,0,0,59000,41000,0,null]}},{"n":"ROAMER BURGER - WOODSIDE","b":"ROAMER BURGER","r":{"1":[1165500,0,232000,0,0,0,0,0,0,0,0,0,0,0,0,1165500],"2":[608000,0,323500,0,0,0,0,0,0,0,0,0,0,0,0,608000],"3":[202500,0,64000,0,0,0,0,0,0,0,0,0,0,0,0,202500],"4":[929500,0,290500,0,0,0,0,0,0,0,0,0,0,0,0,929500],"5":[718500,0,390000,0,0,0,0,0,0,0,0,0,33500,0,0,718500],"6":[756000,0,782500,0,0,0,0,0,0,0,0,0,0,0,0,756000],"8":[1185500,0,622500,0,0,0,0,0,0,0,0,0,0,0,0,1185500],"9":[981500,0,283000,0,0,0,0,0,0,0,0,0,0,0,0,981500],"10":[898500,0,386500,0,0,0,0,0,0,0,0,0,0,0,0,898500],"11":[439500,0,416500,0,0,0,0,0,0,0,0,0,0,0,0,439500],"12":[725500,0,456000,0,0,0,0,0,0,0,0,0,0,0,0,725500],"13":[846500,0,399250,0,0,0,0,0,0,0,0,0,0,0,0,846500],"15":[938500,0,597000,0,0,0,0,0,0,0,0,0,0,0,0,null],"16":[490500,0,164500,0,0,0,0,0,0,0,0,0,0,0,0,null]}},{"n":"MASANDO","b":"MASANDO","r":{"1":[2283500,0,360150,0,0,0,0,0,0,0,0,0,0,0,0,2283500],"2":[2212500,0,211500,0,0,0,0,0,0,0,0,0,0,0,0,2212500],"3":[2014000,0,476000,0,0,0,0,0,0,0,0,0,0,0,0,2014000],"4":[1263500,0,388625,0,0,0,0,0,0,0,0,0,0,0,0,1263500],"5":[1161000,0,743500,0,0,0,0,0,0,0,0,0,0,0,0,1161000],"6":[1614500,0,503500,0,0,0,0,0,0,0,0,0,0,0,0,1614500],"8":[1587000,0,640500,0,0,0,0,0,0,0,0,0,0,0,0,1587000],"9":[1906000,0,463500,0,0,0,0,0,0,0,0,0,0,0,0,1906000],"10":[1941500,0,858500,0,0,0,0,0,0,0,0,0,0,0,0,1941500],"11":[754000,0,453000,0,0,0,0,0,0,0,0,0,0,0,0,754000],"12":[1007000,0,796000,0,0,0,0,0,0,0,0,0,0,0,0,1007000],"13":[1621000,0,677500,0,0,0,0,0,0,0,0,0,0,0,0,1621000],"15":[1562500,0,624000,0,0,0,0,0,0,0,0,0,0,0,0,null],"16":[1879000,0,566000,0,0,0,0,0,0,0,0,0,0,0,0,null]}},{"n":"GENERAL COFFEE","b":"GENERAL COFFEE","r":{"1":[124000,0,217000,230000,0,0,0,0,0,0,0,0,31500,50500,18500,124000],"2":[55500,0,101000,0,0,0,0,0,0,0,0,0,49500,12500,27000,55500],"3":[41500,0,191000,0,0,0,0,0,0,0,0,0,54000,42000,28000,41500],"4":[123000,0,160000,0,0,0,0,0,0,0,0,0,74500,58000,67000,123000],"5":[98500,0,219125,0,0,0,0,0,0,0,0,0,101000,65500,33500,98500],"6":[137000,0,370375,0,0,0,0,0,0,0,0,0,69500,31500,28500,137000],"7":[288600,0,455000,0,0,0,0,0,0,0,0,0,90500,77500,28000,288600],"8":[89500,0,133000,0,0,0,0,0,0,0,0,0,69000,65500,20500,89500],"9":[73500,0,127500,0,0,0,0,0,0,0,0,0,113500,32500,27500,73500],"10":[78000,0,265500,0,0,0,0,0,0,0,0,0,95000,81000,7500,78000],"11":[57500,0,156000,0,0,0,0,0,0,0,0,0,88000,134000,79500,57500],"12":[60000,0,279000,0,0,0,0,0,0,0,0,0,108500,15000,41500,60000],"13":[75500,0,368625,0,0,0,0,0,0,0,0,0,72500,30500,20000,75500],"14":[59500,0,166000,0,0,0,0,0,0,0,0,0,52000,125000,33000,59500],"15":[78500,0,205625,0,0,0,0,0,0,0,0,0,33000,44000,53000,78500],"16":[28000,0,327625,0,0,0,0,0,0,0,0,0,29000,46000,98500,null]}},{"n":"KILN MATCHA","b":"KILN MATCHA","r":{"1":[628500,0,629500,202500,352980,0,0,0,0,21000,0,0,0,0,0,628500],"2":[475000,0,611500,247060,115840,0,0,0,0,0,0,0,0,0,0,475000],"3":[584000,0,443000,503675,129710,0,0,0,39000,54500,0,0,0,0,0,584000],"4":[407500,0,578500,240200,141430,0,0,0,0,25000,0,0,0,0,0,407500],"5":[419500,0,1252500,292330,116500,0,12360,0,0,18500,0,0,0,0,0,419500],"6":[804500,0,1408000,126490,48000,0,0,0,0,0,0,0,0,0,0,804500],"8":[455500,0,1143500,271415,359890,0,0,0,35000,18500,0,0,0,0,0,455500],"9":[546500,0,787500,211760,156065,0,0,41000,0,0,0,0,0,0,0,546500],"10":[868000,0,1055500,100005,107035,0,0,0,0,36000,0,0,0,0,0,868000],"11":[559500,0,1108025,70280,48000,0,0,0,0,36000,0,0,0,0,0,559500],"12":[639500,0,1092500,131500,258055,0,0,0,0,57500,0,0,0,0,0,639500],"13":[399000,0,1231500,82860,18540,0,0,0,16000,33500,0,0,0,0,0,399000],"15":[713500,0,695500,279470,146135,0,0,0,0,21000,0,0,0,0,0,712000],"16":[629500,0,632500,164355,43260,0,0,0,0,0,0,0,0,0,0,629500]}},{"n":"KILN PHUKET","b":"KILN MATCHA","r":{"1":[372000,0,207000,191280,150540,0,0,0,0,0,0,0,0,0,0,372000],"2":[260500,0,469000,107055,64000,0,0,0,0,0,0,0,0,0,0,260500],"3":[238000,0,196500,161500,39655,0,0,0,0,0,0,0,0,0,0,238000],"4":[279000,0,176500,186525,36000,0,0,0,0,0,0,0,0,0,0,279000],"5":[225500,0,827000,344520,314500,0,0,0,0,0,0,0,0,0,0,225500],"6":[418500,0,745000,248130,127630,0,0,0,0,33500,0,0,0,0,0,418500],"7":[187000,0,814500,95000,76500,0,0,0,0,0,0,0,0,0,0,187000],"8":[87000,0,247500,80500,209500,0,0,0,0,0,0,0,18500,0,0,87000],"9":[178000,0,570000,401130,18025,0,0,0,21000,0,0,0,0,0,0,178000],"10":[207000,0,812000,43000,79000,0,0,0,18500,0,0,0,0,0,0,207000],"11":[114500,0,565000,168025,35500,0,0,0,36500,0,0,0,0,0,0,114500],"12":[144500,0,629375,536555,89500,0,0,0,0,0,0,0,0,0,0,144500],"13":[308500,0,566500,181865,144500,0,0,0,0,27000,0,0,0,0,0,308500],"14":[126000,0,404500,69000,168500,0,0,0,0,0,0,0,0,0,0,126000],"15":[343500,0,234000,0,193980,0,0,0,0,32500,0,0,12500,0,0,343500],"16":[400500,0,565000,103535,0,0,0,0,0,17500,0,0,0,0,0,400500]}},{"n":"GRAPH ONLINE","b":"GRAPH","r":{"1":[0,1572400,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"2":[0,1023900,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"3":[0,1163200,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"4":[0,1365700,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"5":[0,6384500,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"6":[0,1134300,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"7":[0,1139700,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"8":[0,642500,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"9":[0,1059400,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"10":[0,914400,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"11":[0,2491200,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"12":[0,5177300,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"13":[0,3161500,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"14":[0,2030300,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"15":[0,1928000,0,0,0,0,0,0,0,0,0,0,0,0,0,null],"16":[0,1245479,0,0,0,0,0,0,0,0,0,0,0,0,0,null]}},{"n":"GRAPH CONTEMPORARY","b":"GRAPH","r":{"1":[83500,0,220500,16995,0,0,0,0,0,0,0,0,33000,16500,0,83500],"2":[98500,0,158750,0,51495,0,0,0,0,0,0,0,0,0,0,98500],"3":[315500,0,211000,77000,165500,0,0,0,0,29000,0,0,16000,0,0,315500],"4":[286700,0,135500,0,0,0,0,0,41500,0,0,0,30000,0,0,286700],"5":[401000,0,625900,0,82615,0,0,0,0,31000,0,0,0,49000,0,401000],"6":[402900,0,1230800,94745,32000,0,0,0,163500,49500,0,0,29000,0,0,402900],"7":[304000,0,564000,67000,71500,0,0,0,33000,46500,0,0,0,0,0,304000],"8":[319000,0,686000,41500,11330,0,0,0,0,0,0,0,59500,0,0,319000],"9":[438000,0,455000,92720,49995,0,0,0,0,41500,0,0,27500,0,0,438000],"10":[68500,0,670625,103175,153755,0,0,0,89500,126500,0,0,44000,0,0,68500],"11":[337200,0,739750,0,0,0,0,0,77500,0,0,0,49500,0,0,337200],"12":[489900,0,884550,33500,215685,0,0,0,0,0,0,0,29000,0,0,489900],"13":[481000,0,494850,63500,0,0,0,0,26500,116500,0,0,0,25500,0,481000],"14":[291000,0,437000,39000,53000,0,0,0,0,32000,0,0,11000,0,0,291000],"15":[136000,0,462000,51000,0,0,0,0,0,65500,0,0,71000,0,0,136000],"16":[171500,0,599000,48000,0,0,0,0,49000,9500,0,0,28000,0,0,171500]}},{"n":"GRAPH QUARTER","b":"GRAPH","r":{"1":[126000,0,146000,152000,104500,0,0,0,0,0,0,0,107500,16500,0,126000],"2":[211500,0,106000,82500,47435,0,0,0,0,0,0,18000,0,49500,0,211500],"3":[266000,0,202500,198475,29870,0,0,0,0,0,0,0,57500,28000,0,266000],"4":[114500,0,203500,29355,106570,0,0,0,27500,0,0,0,8000,37500,27500,114500],"5":[103000,0,578500,35000,0,0,0,0,0,0,0,0,0,0,0,103000],"6":[75500,0,507750,85000,64000,0,0,0,0,0,0,0,0,50000,0,75500],"7":[186000,0,573000,199500,145500,0,0,0,0,9500,0,0,0,16500,11000,186000],"8":[170500,0,330000,71500,24720,0,0,0,0,227500,0,0,31500,17000,0,170500],"9":[277500,0,323000,263330,47895,0,0,0,0,0,0,0,31000,16500,0,277500],"10":[226500,0,455525,48000,245625,0,32000,0,0,55500,0,0,0,0,0,226500],"11":[577500,0,376000,72140,0,0,0,0,0,82500,0,0,24000,119500,57780,577500],"12":[153000,0,532125,0,45000,0,0,0,16500,0,0,0,55000,78000,0,153000],"13":[99000,0,526000,0,75500,0,0,0,0,0,0,0,73500,0,0,99000],"14":[120500,0,384625,0,140765,0,0,0,0,0,0,0,24500,16500,0,120500],"15":[237000,0,241500,130220,94465,0,0,0,156000,50000,0,0,0,66000,0,237000],"16":[410000,0,260500,43500,11300,0,0,0,0,35000,0,0,16500,50500,0,410000]}},{"n":"GRAPH ONE NIMMAN","b":"GRAPH","r":{"1":[1463000,0,567875,528730,548820,0,0,42500,291500,454500,0,0,11000,0,0,1463000],"2":[1712500,0,557400,324565,438040,0,0,0,348000,385500,0,0,11000,0,0,1712500],"3":[1579500,0,634500,297410,633725,0,0,0,162000,291000,0,0,22500,0,0,1579500],"4":[1527500,0,710000,651040,586070,0,0,0,202000,60500,0,0,22500,0,0,1527500],"5":[1620500,0,1088000,567265,235230,0,0,34500,351500,379500,0,0,97500,0,0,1620500],"6":[2241500,0,947500,1011930,415495,0,42000,0,432000,550000,0,0,49500,0,0,2241500],"7":[2363000,0,855125,897920,668360,0,30000,0,335500,312500,0,0,0,0,0,2363000],"8":[1412500,0,786000,567640,517155,11330,14935,59500,191500,384000,0,0,0,0,0,1412500],"9":[1583500,0,1036500,294250,273855,67000,0,0,255500,227000,0,0,17000,0,0,1583500],"10":[1970500,0,1008000,833740,386825,0,0,53000,246500,431000,0,0,0,0,0,1970500],"11":[1508000,0,547500,712080,247105,0,0,0,227000,157500,0,0,0,0,0,1508000],"12":[1395000,0,869500,1028060,572930,0,50000,0,417500,419000,0,0,22000,0,0,1395000],"13":[1472000,0,944500,948735,625545,0,0,11330,313000,832500,0,0,0,0,0,1472000],"14":[2132000,0,684000,954915,825285,0,0,0,493500,233500,0,0,0,0,0,2132000],"15":[1010500,0,596500,948125,422895,0,13390,36500,244500,502500,0,0,16000,0,0,1010500],"16":[1448000,0,581000,515325,634285,0,32500,0,475500,449435,0,0,0,0,0,1448000]}},{"n":"GRAPH GROUND","b":"GRAPH","r":{"1":[591500,0,350625,251945,299205,0,0,0,156500,131000,0,0,0,0,0,591500],"2":[866000,0,405000,306320,543000,0,0,0,168500,132500,0,0,0,0,0,866000],"3":[1046500,0,459000,320950,125500,0,0,0,188000,301500,0,0,0,0,0,1046500],"4":[1517000,0,456000,509140,241590,0,45000,0,110000,208000,0,0,0,0,0,1517000],"5":[581000,0,613500,350585,49495,0,0,0,235000,106500,0,0,0,0,0,581000],"6":[634000,0,854500,208140,33000,0,0,0,298500,164000,0,0,0,0,0,634000],"7":[909000,0,769500,336500,430500,0,0,0,275000,62000,0,0,0,0,0,909000],"8":[587500,0,479500,263995,81500,0,0,0,15500,64000,0,0,0,0,0,587500],"9":[781000,0,386500,421600,139990,0,0,0,89000,239000,0,0,0,0,0,781000],"10":[646500,0,512000,237130,299500,0,0,0,61500,123000,0,0,0,0,0,646500],"11":[681000,0,357000,273325,238580,0,0,0,93500,43500,0,0,0,0,0,681000],"12":[604000,0,847500,507200,117660,0,0,0,146500,42000,0,0,0,0,0,604000],"13":[554000,0,455500,244000,217000,0,0,0,111000,118000,0,0,0,0,0,554000],"14":[720500,0,337500,792200,173980,0,0,0,245000,50000,0,0,0,0,0,720500],"15":[603000,0,639375,228330,116285,0,0,0,22000,44000,0,0,0,0,0,603000],"16":[1612500,0,199000,335340,174110,0,0,0,74000,119500,0,0,0,0,0,1612500]}},{"n":"GRAPH BAANKANGWAT","b":"GRAPH","r":{"1":[3419000,0,1487000,1514225,615325,0,0,0,204000,458500,0,0,0,0,0,3419000],"2":[3344000,0,1116000,784575,875675,0,0,23690,335000,354500,0,0,0,0,0,3344000],"3":[3489000,0,1300000,1117370,509105,0,0,0,134500,321000,0,0,0,0,0,3489000],"4":[3508500,0,1625000,1394775,807090,0,32000,0,128500,314500,0,0,0,0,0,3508500],"5":[2923000,0,3557000,1142865,549255,0,0,0,233500,204500,0,0,0,0,0,2923000],"6":[3696500,0,2506000,1599290,596995,0,0,0,210500,120000,0,0,0,0,0,3696500],"8":[2835500,0,1553000,1224655,948930,0,0,0,135500,676500,0,0,0,0,0,2835500],"9":[3466500,0,1341000,1062800,645450,0,0,0,161000,141500,0,0,0,0,0,3466500],"10":[2781800,0,2286375,1035695,837900,0,0,0,350500,356000,0,0,0,0,0,2781800],"11":[3162500,0,1944000,946035,740445,0,0,0,204500,356000,0,0,0,0,0,3162500],"12":[3140500,0,2616000,525755,775270,0,67000,0,178000,137000,0,0,0,0,0,3140500],"13":[3051500,0,2045600,1394440,817425,0,48000,0,240500,214500,0,0,0,0,0,3051500],"15":[3593500,0,1697000,957935,806075,0,0,16995,158000,180000,0,0,0,0,0,3593500],"16":[3125000,0,1852500,860060,943030,0,0,0,195500,345500,0,0,0,0,0,3125000]}},{"n":"GRAPH CAFE","b":"GRAPH","r":{"1":[956500,0,113000,0,0,0,0,0,92500,99500,0,0,0,0,0,956500],"2":[934000,0,201500,0,0,0,0,0,202500,173500,0,0,0,0,0,0],"3":[1220500,0,397500,0,0,0,0,0,115500,79500,0,0,0,0,0,381900],"4":[884000,0,201000,0,0,0,0,0,91500,110500,0,0,0,0,0,884000],"5":[833500,0,321875,0,0,0,0,0,0,212000,0,0,0,0,0,833500],"6":[1558500,0,371000,0,0,0,0,0,170000,206000,0,0,0,0,0,1558500],"7":[1304000,0,266500,0,0,0,0,0,260000,302000,0,0,0,0,0,304000],"8":[1003800,0,318000,0,0,0,0,0,54000,65000,0,0,0,0,0,553800],"9":[1151500,0,281800,0,0,0,0,0,16000,172000,0,0,0,0,0,1151500],"10":[1096500,0,354250,0,0,0,0,0,48500,0,0,0,0,0,0,1096500],"11":[1226000,0,364000,0,0,0,0,0,0,0,0,0,0,0,0,1226000],"12":[1373500,0,215000,0,0,0,0,0,150500,65000,0,0,0,0,0,1373500],"13":[1053500,0,213000,0,0,0,0,0,16000,16500,0,0,0,0,0,1053500],"14":[1292100,0,226500,0,0,0,0,0,60500,32000,0,0,0,0,0,292100],"15":[1226000,0,363500,0,0,0,0,0,65500,181000,0,0,0,0,0,1226000],"16":[1202000,0,96000,0,0,0,0,0,57000,169000,0,0,0,0,0,1202000]}},{"n":"GRAPH PHUKET","b":"GRAPH","r":{"1":[935000,0,203000,765500,424500,0,0,0,58000,44000,0,0,0,0,0,935000],"2":[1662500,0,389000,856325,764445,0,0,0,84000,145000,0,0,0,36000,0,1662500],"3":[1052000,0,563000,1044985,832405,0,0,0,246000,69500,0,0,0,0,0,1052000],"4":[1123500,0,555500,515160,897825,0,0,0,123500,455500,0,0,0,0,0,1123500],"5":[2195500,0,714500,1080630,354100,0,0,31000,182500,309500,0,0,0,0,0,2195500],"6":[2044500,0,960000,719595,764645,0,246000,0,146000,667500,0,0,0,34000,0,2044500],"7":[1229000,0,872000,535460,474660,0,30385,0,32000,130500,0,0,0,16000,0,1229000],"8":[1791000,0,779000,386500,829200,0,0,0,63000,133500,0,0,0,27000,0,1791000],"9":[1368000,0,432000,631330,253130,0,108000,0,271500,203000,0,0,0,27000,0,1368000],"10":[1952500,0,663000,330295,593235,0,0,29355,421000,637500,0,0,0,16000,0,1952500],"11":[1794500,0,417500,878920,697840,0,0,0,343000,321000,0,0,0,42500,0,1794500],"12":[1762500,0,1202000,815720,605185,0,144500,32000,320000,98500,0,0,0,16000,0,1762500],"13":[3293000,0,777500,1510460,956765,0,38000,0,151500,244000,0,0,0,28500,0,3293000],"14":[1418500,0,431500,421935,761460,0,0,0,263000,260000,0,0,0,16000,0,1418500],"15":[1464000,0,417500,324205,495125,0,452000,0,708000,174000,0,0,0,31000,0,1464000],"16":[2091000,0,447000,1075800,498275,0,0,0,100000,145500,0,0,0,64000,0,2091000]}},{"n":"GRAPH X","b":"GRAPH","r":{"1":[586500,0,741500,502500,95000,0,33000,0,58500,104500,0,0,0,0,0,586500],"2":[721000,0,676000,495000,612385,0,0,0,0,0,0,0,0,0,0,721000],"3":[700500,0,552250,361160,93500,0,0,0,105500,85500,0,0,0,0,0,700500],"4":[314500,0,569000,93000,258500,0,0,0,33000,98000,0,0,0,0,0,314500],"5":[578500,0,1428500,219500,232935,0,0,0,16500,0,0,0,0,0,0,578500],"6":[986000,0,1714500,317220,429380,0,0,0,33000,107500,0,0,0,0,0,986000],"7":[709500,0,1341000,601500,549000,0,70500,0,42500,80500,0,0,0,0,0,709500],"8":[510500,0,760000,478035,40500,0,0,0,40000,45500,0,0,0,0,0,510500],"9":[704500,0,942000,95500,127000,0,0,39000,32000,40500,0,0,0,0,0,704500],"10":[433500,0,916500,92000,11330,0,0,0,32000,62500,0,0,0,0,0,433500],"11":[785000,0,1192000,785160,448955,0,0,42000,0,169000,0,0,0,0,0,785000],"12":[343000,0,1125000,254205,408555,0,0,0,32000,61500,0,0,0,0,0,343000],"13":[535000,0,1220500,210000,304500,0,201500,0,0,0,0,0,0,0,0,535000],"14":[716000,0,1234125,342995,194430,0,0,0,72000,59500,0,0,0,0,0,716000],"15":[652500,0,532875,257000,328500,0,0,0,0,40000,0,0,0,0,0,652500],"16":[671000,0,832500,247160,296000,0,55000,0,25000,80500,0,0,0,0,0,671000]}},{"n":"GRAPH THAPAE","b":"GRAPH","r":{"1":[2750500,0,5430000,1199315,492070,0,0,51500,191000,210500,0,0,0,0,0,2750500],"2":[2096000,0,4206500,1202090,840395,0,56500,47500,215500,370500,0,0,0,0,0,2096500],"3":[2844000,0,4064500,934245,376495,0,33000,161000,328500,449000,0,0,0,0,0,2844000],"4":[2586500,0,5134000,815820,933260,0,0,130000,755000,263500,0,0,0,0,0,2586500],"5":[2569500,0,8814000,1255430,648000,0,0,0,268500,212000,0,0,0,0,0,2569500],"6":[3065500,0,8636330,1040530,970445,0,0,320000,331500,224500,0,0,0,0,0,3065500],"7":[2583000,0,7736500,1350090,1228250,0,0,74500,301500,231500,0,0,0,0,0,2583000],"8":[2387500,0,6256875,1142295,683000,0,43000,44000,150000,472000,0,0,0,0,0,2387500],"9":[2521500,0,5731000,1194560,982175,0,49500,0,212500,410500,0,0,0,0,0,2521500],"10":[1876000,0,7710500,1163945,498645,0,0,161000,130000,365000,0,0,0,0,0,1876000],"11":[2292500,0,6311500,903475,1003995,0,0,0,183000,344000,0,0,0,0,0,2292500],"12":[2834500,0,7447000,979595,1107810,0,144000,0,225000,338000,0,0,0,0,0,2834500],"13":[3144000,0,6811000,1416465,619985,0,0,301000,518000,231000,0,0,0,0,0,3144000],"14":[2647000,0,6488720,770750,560000,0,0,0,265000,162000,0,0,0,0,0,2647000],"15":[2716000,0,4527000,1004490,495660,0,0,0,342000,258500,0,0,0,0,0,2716000],"16":[1927000,0,5604000,944190,501495,0,41000,34000,141000,427500,0,0,0,0,0,1927000]}}],"notes":{"GRAPH CAFE":{"3":"2–3 ธ.ค. จ่ายค่าเช่าคาเฟ่ 17,726 บาท จากเงินสด คงเหลือนำฝาก 3,819 บาท","7":"ตัดเงินสดให้เฟิสท์ 10,000 บาท คงเหลือนำฝาก 3,040 บาท","8":"ตัดเงินสดค่ารางวัลแต่งกายพนักงาน 3,500 บาท และบีเอ็นทรีโอนเงินสนับสนุนเงินรางวัล 1,000 บาท คงเหลือนำฝาก 5,538 บาท","14":"ตัดเงินสดให้เฟิสท์ 10,000 บาท คงเหลือนำฝาก 2,921 บาท","2":"2–3 ธ.ค. จ่ายค่าเช่าคาเฟ่ 17,726 บาท จากเงินสด คงเหลือนำฝาก 3,819 บาท"},"KILN MATCHA":{"15":"ฝากขาด 15 บาท"},"GENERAL COFFEE":{"16":"หน้าร้านไม่ได้นำยอดฝาก"},"GRAPH THAPAE":{"2":"รวมยอดฝากของวันที่ 29/11/69 อีก 5 บาท"}},"info":{"ROAMER BURGER - CLASSIC":"นำฝากเงินสดวันจันทร์และวันศุกร์","ROAMER BURGER - WOODSIDE":"นำฝากเงินสดวันจันทร์และวันศุกร์","MASANDO":"นำฝากเงินสดวันจันทร์และวันศุกร์","GRAPH ONLINE":"ขายออนไลน์ ไม่มียอดเงินสด"},"pdfTotal":687446879};
+const $ = i => document.getElementById(i);
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const IX = Object.fromEntries(D.K.map((k, i) => [k, i])), DEP = D.K.length;
+const LABEL = { Cash: 'เงินสด', Bank: 'โอนเข้าบัญชี (ออนไลน์)', Promptpay: 'Promptpay', VisaCard: 'Visa', MasterCard: 'Mastercard', Amex: 'Amex', Unionpay: 'UnionPay', Jcb: 'JCB', Wechat: 'WeChat Pay', Alipay: 'Alipay', Linepay: 'LINE Pay', TAGTHAI: 'TAGTHAI', Grab: 'Grab', Lineman: 'LINE MAN', Shopeefood: 'ShopeeFood' };
+const G = [
+  ['เงินสด', '#3d6352', ['Cash']],
+  ['Promptpay', '#5b9aa0', ['Promptpay']],
+  ['บัตรเครดิต', '#c79a2e', ['VisaCard', 'MasterCard', 'Amex', 'Unionpay', 'Jcb']],
+  ['WeChat / Alipay', '#8a5d8f', ['Wechat', 'Alipay', 'Linepay', 'TAGTHAI']],
+  ['Delivery', '#cf6a3c', ['Grab', 'Lineman', 'Shopeefood']],
+  ['ออนไลน์', '#7d8790', ['Bank']],
+];
+const DAYS = Array.from({ length: 16 }, (_, i) => i + 1), LAST = 16;
+const WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+const wd = d => WD[new Date(2026, 11, d).getDay()];
+const dl = d => `${wd(d)} ${d} ธ.ค.`;
+const fmt = s => (s < 0 ? '−' : '') + (Math.abs(s) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt0 = s => (s < 0 ? '−' : '') + Math.round(Math.abs(s) / 100).toLocaleString('en-US');
+const pct = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '–';
+const BR = [...new Set(D.B.map(b => b.b))];
+
+/* ---- state ---- */
+const S = { p: 'all', from: 1, to: LAST, shop: '', mode: 'bar', cum: false };
+function range() {
+  if (S.p === 'last') return [LAST, LAST];
+  if (S.p === '7') return [LAST - 6, LAST];
+  if (S.p === 'wk') return [8, 14];
+  if (S.p === 'cus') return [Math.min(S.from, S.to), Math.max(S.from, S.to)];
+  return [1, LAST];
+}
+const pick = () => D.B.filter(b => !S.shop || b.n === S.shop || 'brand:' + b.b === S.shop);
+const sumRow = (b, d) => { const r = b.r[d]; return r ? r.slice(0, DEP).reduce((a, x) => a + x, 0) : 0; };
+const gOf = (r, g) => g[2].reduce((a, k) => a + r[IX[k]], 0);
+
+/* ---- controls ---- */
+$('shop').append(el('option', { value: '', textContent: 'ทุกสาขา' }), ...BR.map(br => {
+  const list = D.B.filter(b => b.b === br), og = el('optgroup', { label: br });
+  if (list.length > 1) og.append(el('option', { value: 'brand:' + br, textContent: `${br} ทุกสาขา` }));
+  og.append(...list.map(b => el('option', { value: b.n, textContent: b.n })));
+  return og;
+}));
+const iso = d => `2026-12-${String(d).padStart(2, '0')}`;
+for (const [id, v] of [['from', 1], ['to', LAST]]) Object.assign($(id), { min: iso(1), max: iso(LAST), value: iso(v) });
+document.querySelectorAll('#per .pill').forEach(b => b.onclick = () => { S.p = b.dataset.p; draw(); });
+for (const id of ['from', 'to']) $(id).onchange = () => { const v = Number(($(id).value || '').slice(8)); if (v >= 1 && v <= LAST) S[id] = v; draw(); };
+$('shop').onchange = () => { S.shop = $('shop').value; draw(); };
+$('mLine').onclick = () => { S.mode = 'line'; draw(); };
+$('mBar').onclick = () => { S.mode = 'bar'; draw(); };
+$('cum').onchange = () => { S.cum = $('cum').checked; draw(); };
+$('print').onclick = () => { try { print(); } catch (e) { /* บางที่ไม่อนุญาตให้พิมพ์ */ } };
+
+/* ---- draw ---- */
+let series = [];
+function draw() {
+  const [a, z] = range(), bs = pick(), days = DAYS.filter(d => d >= a && d <= z);
+  document.querySelectorAll('#per .pill').forEach(b => b.classList.toggle('on', b.dataset.p === S.p));
+  $('custom').hidden = S.p !== 'cus';
+  $('mLine').classList.toggle('on', S.mode === 'line'); $('mBar').classList.toggle('on', S.mode === 'bar');
+  const scope = S.shop ? S.shop.replace('brand:', '') + (S.shop.startsWith('brand:') ? ' ทุกสาขา' : '') : `ทุกสาขา (${D.B.length} สาขา)`;
+  $('range').textContent = `${scope} · ${a === z ? dl(a) : `${dl(a)} – ${dl(z)}`} 2569`;
+
+  // per-day totals
+  series = days.map(d => { const g = G.map(x => bs.reduce((s, b) => s + (b.r[d] ? gOf(b.r[d], x) : 0), 0)); return { d, g, t: g.reduce((x, y) => x + y, 0) }; });
+  const total = series.reduce((s, x) => s + x.t, 0), open = series.filter(x => x.t).length;
+  const best = series.reduce((m, x) => x.t > (m ? m.t : -1) ? x : m, null), cash = series.reduce((s, x) => s + x.g[0], 0);
+  $('kT').textContent = fmt(total) + ' ฿';
+  $('kTs').textContent = `${open} วันที่มียอดขาย` + (bs.length > 1 ? ` · ${bs.filter(b => days.some(d => b.r[d])).length} สาขา` : '');
+  $('kA').textContent = open ? fmt0(total / open) : '–'; $('kAs').textContent = 'บาทต่อวัน';
+  $('kM').textContent = best && best.t ? dl(best.d) : '–'; $('kMs').textContent = best && best.t ? fmt(best.t) + ' บาท' : '';
+  $('kC').textContent = pct(cash, total); $('kCs').textContent = fmt(cash) + ' บาท';
+  chart();
+
+  // branches
+  const bt = D.B.map(b => ({ b, t: days.reduce((s, d) => s + sumRow(b, d), 0) })).sort((x, y) => y.t - x.t), bmax = Math.max(1, ...bt.map(x => x.t)), btot = bt.reduce((s, x) => s + x.t, 0);
+  $('bBars').replaceChildren(...bt.map(({ b, t }) => {
+    const on = S.shop === b.n, btn = el('button', { className: 'bar' + (on ? ' on' : ''), type: 'button' }, el('span', { className: 't', textContent: b.n }), el('span', {}, el('u', { style: `width:${t / bmax * 100}%;opacity:${!S.shop || on || S.shop === 'brand:' + b.b ? 1 : .35}` })), el('em', {}, fmt0(t), el('small', { textContent: pct(t, btot) })));
+    btn.setAttribute('aria-pressed', on); btn.onclick = () => { S.shop = on ? '' : b.n; $('shop').value = S.shop; draw(); scrollTo({ top: 0 }); };
+    return btn;
+  }));
+
+  // channels
+  const gt = G.map((g, i) => ({ g, t: series.reduce((s, x) => s + x.g[i], 0) })).filter(x => x.t).sort((x, y) => y.t - x.t), gmax = Math.max(1, ...gt.map(x => x.t));
+  $('chSub').textContent = `รวม ${fmt(total)} บาท`;
+  $('gBars').replaceChildren(...gt.map(({ g, t }) => el('div', { className: 'bar' }, el('span', { className: 't', textContent: g[0] }), el('span', {}, el('u', { style: `width:${t / gmax * 100}%;background:${g[1]}` })), el('em', {}, fmt0(t), el('small', { textContent: pct(t, total) })))));
+  const kt = D.K.map(k => ({ k, t: days.reduce((s, d) => s + bs.reduce((x, b) => x + (b.r[d] ? b.r[d][IX[k]] : 0), 0), 0) })).filter(x => x.t).sort((x, y) => y.t - x.t), kmax = Math.max(1, ...kt.map(x => x.t));
+  const col = k => G.find(g => g[2].includes(k))[1];
+  $('kBars').replaceChildren(...kt.map(({ k, t }) => el('div', { className: 'bar' }, el('span', { className: 't', textContent: LABEL[k] }), el('span', {}, el('u', { style: `width:${t / kmax * 100}%;background:${col(k)}` })), el('em', {}, fmt(t), el('small', { textContent: pct(t, total) })))));
+
+  // cash & deposit
+  const rows = []; let cs = 0, ds = 0, pend = 0;
+  for (const b of bs) for (const d of days) {
+    const r = b.r[d]; if (!r) continue;
+    const c = r[IX.Cash], dep = r[DEP], note = (D.notes[b.n] || {})[d] || '';
+    if (!c && dep == null) continue;
+    cs += c; if (dep != null) ds += dep; else if (c) pend += c;
+    if (dep == null && c) rows.push([d, b.n, c, null, null, note || (D.info[b.n] ? D.info[b.n] + ' ยังไม่มียอดนำฝาก' : 'ยังไม่มียอดนำฝาก'), 'w']);
+    else if (dep !== c) rows.push([d, b.n, c, dep, dep - c, note, dep < c ? 'r' : 'g']);
+  }
+  rows.sort((x, y) => y[0] - x[0] || x[1].localeCompare(y[1]));
+  $('cashSub').textContent = `เงินสด ${fmt(cs)} · นำฝากแล้ว ${fmt(ds)} · ยังไม่มียอดนำฝาก ${fmt(pend)} บาท` + (rows.length ? ` · ${rows.length} รายการที่ไม่ตรงหรือยังไม่ฝาก` : ' · นำฝากตรงทุกวัน');
+  const tb = $('cashT').tBodies[0];
+  tb.replaceChildren(...rows.map(([d, n, c, dep, df, note, k]) => el('tr', {}, el('td', { textContent: dl(d) }), el('td', { textContent: n, style: 'text-align:left' }), el('td', { textContent: fmt(c) }), el('td', { textContent: dep == null ? '–' : fmt(dep) }),
+    el('td', {}, el('span', { className: 'flag ' + k, textContent: df == null ? 'รอนำฝาก' : (df > 0 ? '+' : '') + fmt(df) })), el('td', { className: 'l', textContent: note }))));
+  if (!rows.length) tb.append(el('tr', {}, el('td', { colSpan: 6, className: 'l', textContent: 'นำฝากเงินสดครบตรงทุกวันในช่วงนี้' })));
+
+  // daily table
+  $('dT').textContent = 'ตารางรายวัน · ' + scope;
+  const head = el('tr', {}, el('th', { textContent: 'วันที่' }), ...G.map(g => el('th', { textContent: g[0] })), el('th', { textContent: 'รวม' }));
+  const sum = G.map(() => 0);
+  const body = series.map(x => { x.g.forEach((v, i) => sum[i] += v); return el('tr', {}, el('td', { textContent: dl(x.d) }), ...x.g.map(v => el('td', { textContent: v ? fmt(v) : '–', className: v ? '' : 'zero' })), el('td', { textContent: x.t ? fmt(x.t) : 'ปิด', style: 'font-weight:600' })); });
+  $('dayT').replaceChildren(el('thead', {}, head), el('tbody', {}, ...body, el('tr', { className: 'sum' }, el('td', { textContent: 'รวม' }), ...sum.map(v => el('td', { textContent: v ? fmt(v) : '–' })), el('td', { textContent: fmt(total) }))));
+}
+
+/* ---- chart ---- */
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+function chart() {
+  const svg = $('chart'), W = svg.clientWidth || 600, H = svg.clientHeight || 320, L = 58, R = 12, T = 14, B = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
+  let acc = 0;
+  const pts = series.map(x => ({ ...x, v: S.cum ? (acc += x.t) : x.t, base: S.cum ? acc - x.t : 0 }));
+  const max = Math.max(1, ...pts.map(p => p.v)), step = niceStep(max / 4), top = Math.ceil(max / step) * step;
+  const X = i => L + (pts.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (pts.length - 1)), Y = v => T + (H - T - B) * (1 - v / top);
+  const bw = Math.max(6, Math.min(46, (W - L - R) / pts.length * .62)), XB = i => L + (i + .5) * (W - L - R) / pts.length;
+  const ink = getComputedStyle(document.body).color;
+  for (let v = 0; v <= top + 1; v += step) {
+    svg.append(sv('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#e4e2dc' }));
+    const t = sv('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#6b6a66' }); t.textContent = short(v); svg.append(t);
+  }
+  const every = Math.ceil(pts.length / Math.max(2, Math.floor((W - L) / 46)));
+  pts.forEach((p, i) => { if (i % every && i !== pts.length - 1) return; const t = sv('text', { x: S.mode === 'bar' ? XB(i) : X(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 12, fill: '#6b6a66' }); t.textContent = p.d; svg.append(t); });
+  if (S.mode === 'bar') {
+    pts.forEach((p, i) => {
+      let y0 = p.base;
+      if (S.cum && p.base) svg.append(sv('rect', { x: XB(i) - bw / 2, y: Y(p.base), width: bw, height: Y(0) - Y(p.base), fill: '#e4e2dc', rx: 2 }));
+      G.forEach((g, j) => { const v = p.g[j]; if (!v) return; svg.append(sv('rect', { x: XB(i) - bw / 2, y: Y(y0 + v), width: bw, height: Math.max(0, Y(y0) - Y(y0 + v)), fill: g[1] })); y0 += v; });
+      const hit = sv('rect', { x: XB(i) - (W - L - R) / pts.length / 2, y: T, width: (W - L - R) / pts.length, height: H - T - B, fill: 'transparent' }); hit.dataset.i = i; svg.append(hit);
+    });
+  } else {
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i)},${Y(p.v)}`).join('');
+    svg.append(sv('path', { d: d + `L${X(pts.length - 1)},${Y(0)}L${X(0)},${Y(0)}Z`, fill: '#3d6352', opacity: .1 }), sv('path', { d, fill: 'none', stroke: '#3d6352', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    pts.forEach((p, i) => { svg.append(sv('circle', { cx: X(i), cy: Y(p.v), r: p.t ? 3.5 : 3, fill: p.t ? '#3d6352' : '#fff', stroke: '#3d6352', 'stroke-width': 1.5 })); const hit = sv('rect', { x: X(i) - (W - L) / pts.length / 2, y: T, width: (W - L) / pts.length, height: H - T - B, fill: 'transparent' }); hit.dataset.i = i; svg.append(hit); });
+  }
+  $('cT').textContent = (S.cum ? 'ยอดขายสะสม' : 'ยอดขายรายวัน') + (S.mode === 'bar' ? ' แยกตามช่องทาง' : '');
+  $('cS').textContent = `สูงสุด ${fmt0(max)} บาท` + (pts.some(p => !p.t) ? ' · วันที่ไม่มียอดขายคือร้านปิด' : '');
+  $('leg').replaceChildren(...(S.mode === 'bar' ? G.filter((g, j) => series.some(x => x.g[j])).map(g => el('span', {}, el('i', { style: `background:${g[1]}` }), g[0])) : []));
+  void ink;
+}
+const niceStep = r => { const p = 10 ** Math.floor(Math.log10(r || 1)), n = r / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };
+const short = s => { const b = s / 100; return b >= 1e6 ? (b / 1e6).toFixed(b % 1e6 ? 1 : 0) + 'M' : b >= 1e3 ? Math.round(b / 1e3) + 'k' : String(Math.round(b)); };
+$('chart').addEventListener('pointermove', e => {
+  const i = e.target.dataset && e.target.dataset.i, tip = $('tip');
+  if (i == null) { tip.hidden = true; return; }
+  const p = series[i]; tip.replaceChildren(el('b', { textContent: dl(p.d) + ' · ' + (p.t ? fmt(p.t) : 'ปิด') }), ...G.map((g, j) => p.g[j] ? el('div', { textContent: `${g[0]} ${fmt(p.g[j])}` }) : '').filter(Boolean));
+  tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = e.clientY + 14 + 'px';
+});
+$('chart').addEventListener('pointerleave', () => { $('tip').hidden = true; });
+const ro = new ResizeObserver(chart); ro.observe($('chart'));
+
+/* ---- copy ---- */
+$('copy').onclick = async () => {
+  const t = [['วันที่', ...G.map(g => g[0]), 'รวม'].join('\t'), ...series.map(x => [iso(x.d), ...x.g.map(v => (v / 100).toFixed(2)), (x.t / 100).toFixed(2)].join('\t'))].join('\n');
+  let ok = true; try { await navigator.clipboard.writeText(t); } catch (e) { ok = false; }
+  $('copy').textContent = ok ? 'คัดลอกแล้ว วางใน Sheet ได้เลย' : 'คัดลอกไม่ได้ในเบราว์เซอร์นี้';
+  setTimeout(() => { $('copy').textContent = 'คัดลอกข้อมูลกราฟ'; }, 2500);
+};
+
+/* ---- nav highlight ---- */
+const secs = ['top', 'branches', 'channels', 'cash', 'daily'].map($);
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* ---- footnote ---- */
+const all = D.B.reduce((s, b) => s + DAYS.reduce((x, d) => x + sumRow(b, d), 0), 0);
+$('foot').textContent = `ตัวเลขทั้งหมดมาจากไฟล์ "รายงานขายประจำวัน ธ.ค.69" หน้าสาขา 16 สาขา ยอดรวมรายวันของทุกสาขาตรงกับในไฟล์ · ยอดรวมทุกสาขา 1–16 ธ.ค. คือ ${fmt(all)} บาท ซึ่งมากกว่าหน้าสรุปรวมในไฟล์ (${fmt(D.pdfTotal)} บาท) อยู่ ${fmt(all - D.pdfTotal)} บาท เพราะหน้าสรุปรวมไม่ได้นับ JCB ของ GRAPH X วันที่ 9 ธ.ค. (390) และ 11 ธ.ค. (420) · สาขา Event 4 สาขายังไม่มียอดในเดือนนี้จึงไม่แสดง`;
+
+draw();
+}
+</script>
+<style>
+@media(max-width:820px){
+ body{grid-template-columns:1fr}
+ aside{position:sticky;top:0;height:auto;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;overflow:visible}
+ aside img{width:84px;margin:0 4px 0 0;flex:none}
+ aside nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}aside nav a{flex:none;padding:7px 12px;font-size:14px}
+ aside p{display:none}
+ main{padding:12px}h1{font-size:26px}
+ html{scroll-padding-top:70px}
+}
+@media print{aside,.ctl,#per{display:none}body{display:block;background:#fff}.card{break-inside:avoid;border-color:#ccc}}
+</style>
+</body>
+</html>
