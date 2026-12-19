@@ -105,7 +105,7 @@ progress{width:100%;height:10px;accent-color:#111}
    </div>
    <div>
     <p id="prog" role="status" style="margin:0 0 6px;font-weight:600"></p><progress id="progB" hidden></progress>
-    <p class="hint">ระบบอ่านยอดจากรูปให้ อาจอ่านผิดได้ แตะรูปเพื่อดูแล้วแก้ตัวเลข ถ้ามีทั้งใบย่อยและใบรวมของ EDC ให้เลือก “ไม่นับ” ที่ใบย่อย</p>
+    <p class="hint">ระบบอ่านยอดและแยกประเภทสลิปให้ (อ่านภาษาจีนได้สำหรับ Alipay และ WeChat) อาจอ่านผิดได้ แตะรูปเพื่อดูแล้วแก้ตัวเลข ถ้ามีทั้งใบย่อยและใบรวมของ EDC ให้เลือก “ไม่นับ” ที่ใบย่อย</p>
     <div class="act" style="margin:0 0 8px"><button type="button" id="only" aria-pressed="false">ดูเฉพาะใบที่ต้องเช็ก</button><a id="folder" target="_blank" rel="noopener" style="align-self:center;font-weight:600;color:inherit">เปิดโฟลเดอร์ใน Drive</a></div>
     <div id="slips"></div>
    </div>
@@ -139,7 +139,9 @@ const thDate = d => d.split('-').reverse().join('/');
 const ymd = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
-const G = ['Promptpay', 'Bank EDC', 'Line man EDC', 'Delivery', 'Other'], EXP = 'ค่าใช้จ่าย', SKIP = 'ไม่นับ', KINDS = [...G, EXP, SKIP];
+let G = ['Promptpay', 'Visa', 'Mastercard', 'UnionPay', 'JCB', 'Alipay', 'WeChat', 'Grab', 'LINE MAN', 'Food panda', 'Shopee food', 'Other'];
+const EXP = 'ค่าใช้จ่าย', SKIP = 'ไม่นับ';
+let KINDS = [...G, EXP, SKIP];
 let key = '', rows = [], cur = null, slips = [], gen = 0, busy = false;
 
 /* ---- รายการ ---- */
@@ -245,14 +247,15 @@ async function openRow(o) {
     $('noteP').textContent = 'Note จากสาขา: ' + (cur.note || '-');
     $('cm').value = cur.comment || '';
     $('folder').hidden = !cur.url; $('folder').href = cur.url || '#';
+    if (cur.cats) { G = cur.cats; KINDS = [...G, EXP, SKIP]; }
     const sv = new Map(cur.saved.map(x => [x.f, x]));
-    slips = cur.files.map(f => { const x = sv.get(f.name); return { ...f, g: x ? x.g : 'Promptpay', amt: x ? x.amt : '', st: x ? (x.own ? 'own' : 'ok') : 'wait', had: !!x }; });
+    slips = cur.files.map(f => { const x = sv.get(f.name), old = x && !KINDS.includes(x.g); return { ...f, g: x && !old ? x.g : 'Promptpay', amt: x ? x.amt : '', st: !x ? 'wait' : old ? 'check' : x.own ? 'own' : 'ok', had: !!x, oldG: old ? x.g : '' }; });
     $('slips').replaceChildren(...slips.map(tile)); recon(); $('dT').focus();
     fetchAll(my);
   } catch (x) { $('dSub').textContent = errT(x); }
 }
 const needs = s => s.g !== SKIP && (s.st === 'check' || s.st === 'none' || s.amt === '' && s.st !== 'wait' && s.st !== 'load');
-const why = s => s.st === 'load' ? 'กำลังโหลดรูป…' : s.st === 'wait' ? 'รออ่านยอด…' : s.g === SKIP ? 'ไม่นับรวม' : s.amt === '' ? 'อ่านยอดไม่ได้ กรุณากรอก' : s.st === 'check' ? 'อ่านได้ไม่ชัด กรุณาเช็ก' : s.st === 'own' ? 'บัญชีกรอกเอง' : s.had ? 'บันทึกไว้แล้ว' : 'อ่านจากรูป';
+const why = s => s.st === 'load' ? 'กำลังโหลดรูป…' : s.st === 'wait' ? 'รออ่านยอด…' : s.g === SKIP ? 'ไม่นับรวม' : s.oldG ? `บันทึกไว้เป็น ${s.oldG} กรุณาเลือกประเภทใหม่` : s.why && s.st !== 'own' ? s.why : s.amt === '' ? 'อ่านยอดไม่ได้ กรุณากรอก' : s.st === 'check' ? 'อ่านได้ไม่ชัด กรุณาเช็ก' : s.st === 'own' ? 'บัญชีกรอกเอง' : s.had ? 'บันทึกไว้แล้ว' : 'อ่านจากรูป';
 let seq = 0;
 function tile(s) {
   const pic = el('button', { type: 'button', className: 'pic', textContent: s.mime === 'application/pdf' ? 'PDF' : '…' }); pic.setAttribute('aria-label', 'ดู ' + s.name);
@@ -264,7 +267,7 @@ function tile(s) {
   s.show = () => { if (document.activeElement !== amt) amt.value = s.amt === '' ? '' : fmt(Math.round(s.amt * 100)); g.value = s.g; lab(); if (s.url && !pic.firstElementChild) pic.replaceChildren(el('img', { src: s.url, alt: '' })); };
   amt.oninput = () => { const v = raw(amt.value), ok = good(v); amt.style.borderStyle = ok ? '' : 'dashed'; s.st = 'own'; s.amt = v && ok ? Number(v) : ''; lab(); recon(); };
   amt.onblur = () => s.show();
-  g.onchange = () => { s.g = g.value; lab(); recon(); };
+  g.onchange = () => { s.g = g.value; s.oldG = ''; s.why = ''; if (s.st === 'check' && s.amt !== '') s.st = 'own'; lab(); recon(); };
   s.show(); return t;
 }
 function recon() {
@@ -283,27 +286,56 @@ $('viewX').onclick = () => $('view').close();
 /* ---- โหลดรูปและอ่านยอด (อ่านในเครื่องนี้) ---- */
 let ocrLib;
 const loadOcr = () => ocrLib = ocrLib || new Promise((ok, no) => { const x = el('script', { src: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', onload: () => ok(window.Tesseract), onerror: () => { ocrLib = null; no(new Error('โหลดตัวอ่านไม่ได้')); } }); document.head.append(x); });
-function parseSlip(d) {
-  const c = [];
-  for (const w of d.words || []) for (const m of w.text.match(/\d[\d,]*\.\d{2}(?!\d)/g) || []) { const v = Number(m.replace(/,/g, '')); if (v > 0 && v < 1e7) c.push({ v, c: w.confidence, ok: /^\d{1,3}(,\d{3})*\.\d\d$|^\d+\.\d\d$/.test(m) }); }
-  c.sort((a, b) => b.v - a.v || b.c - a.c);
-  const t = d.text || '', edc = /SETTLEMENT|BATCH|\bTID\b|\bMID\b|TERMINAL|MASTER ?CARD/i.test(t), lm = /LINE ?MAN/i.test(t);
-  return { amt: c[0] ? c[0].v : '', sure: !!c[0] && c[0].c >= 75 && c[0].ok, g: edc ? (lm ? 'Line man EDC' : 'Bank EDC') : lm || /\bGRAB|PANDA|SHOPEE/i.test(t) ? 'Delivery' : 'Promptpay' };
+/* แยกประเภทสลิปจากข้อความที่อ่านได้ (อังกฤษก่อน ถ้าไม่พอค่อยอ่านจีน) */
+const KW = [
+  ['Alipay', /ALIPAY|支付宝|交易成功|账单管理|账单分类|记账|花呗|余额宝/i],
+  ['WeChat', /WECHAT|WEIXIN|微信|支付成功|当前状态|零钱|商户全称|收单机构/i],
+  ['Grab', /\bGRAB/i], ['LINE MAN', /LINE\s?MAN/i], ['Food panda', /PANDA/i], ['Shopee food', /SHOPEE/i],
+  ['UnionPay', /UNION\s?PAY|银联/i], ['JCB', /\bJCB\b/i], ['Mastercard', /MASTER\s?CARD|\bMASTER\b|\bMC\b/i], ['Visa', /\bVISA\b/i],
+  ['Promptpay', /PROMPT\s?PAY|BILLER|พร้อมเพย์|BPM\d|XXX-X/i],
+];
+function kinds(t) { return KW.filter(([, re]) => re.test(t)).map(([k]) => k); }
+function amounts(t) { return (t.match(/\d[\d,]*\.\d{2}(?!\d)/g) || []).map(m => Number(m.replace(/,/g, ''))).filter(v => v > 0 && v < 1e7); }
+function thb(t) { // ยอดบาทที่มีคำกำกับ เช่น 305.00泰铢, THB 305.00, 元(305.00
+  const v = [...t.matchAll(/(\d[\d,]*\.\d{2})\s*(?:泰铢|泰銖|THB|บาท|฿)|(?:THB|฿)\s*(\d[\d,]*\.\d{2})|元\s*[(（]\s*(\d[\d,]*\.\d{2})/gi)].map(m => Number((m[1] || m[2] || m[3]).replace(/,/g, '')));
+  return v.length ? Math.max(...v) : null; // ใบปิดยอด EDC ใช้ยอดรวมใหญ่สุด
+}
+function judge(en, zh) {
+  const t = en.text + ' ' + (zh ? zh.text : ''), ks = kinds(t), cn = /账单|支付|交易|付款|商户|订单|人民币|元/.test(zh ? zh.text.replace(/\s+/g, '') : '');
+  const wallet = ks.find(k => k === 'Alipay' || k === 'WeChat');
+  let g = wallet || ks.find(k => ['Grab', 'LINE MAN', 'Food panda', 'Shopee food'].includes(k)) || ks.find(k => ['UnionPay', 'JCB', 'Mastercard', 'Visa'].includes(k)) || (ks.includes('Promptpay') ? 'Promptpay' : '');
+  const cards = ks.filter(k => ['UnionPay', 'JCB', 'Mastercard', 'Visa'].includes(k));
+  let why = '';
+  if (!g && cn) { g = 'Alipay'; why = 'สลิปภาษาจีน แต่แยก Alipay/WeChat ไม่ได้ กรุณาเลือกประเภท'; }
+  if (!g) { g = 'Promptpay'; why = 'ไม่แน่ใจประเภท กรุณาเช็ก'; }
+  if (!wallet && cards.length > 1) why = 'มีหลายประเภทบัตรในใบเดียว กรุณาเช็ก';
+  const tagged = thb(t), all = amounts(t), conf = (en.words || []).filter(w => /\d\.\d\d/.test(w.text)).reduce((m, w) => Math.max(m, w.confidence), 0);
+  let amt = tagged != null ? tagged : all.length ? Math.max(...all) : '';
+  if ((wallet || cn) && tagged == null) { amt = ''; why = why || 'สลิปเป็นเงินหยวน อ่านยอดบาทไม่เจอ กรุณากรอกยอดบาท'; }
+  return { g, amt, why, sure: !why && amt !== '' && (tagged != null || conf >= 75) };
 }
 const toBlob = (b64, mime) => { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: mime }); };
 async function fetchAll(my) {
   const q = slips.slice(), ocrQ = [];
-  let worker = null, ocrBusy = false, dead = false;
+  let worker = null, zhw = null, ocrBusy = false, dead = false;
   const runOcr = async () => {
     if (ocrBusy) return; ocrBusy = true;
     try {
-      if (!worker && !dead) worker = await (await loadOcr()).createWorker('eng');
+      if (!worker && !dead) { worker = await (await loadOcr()).createWorker('eng'); await worker.setParameters({ tessedit_pageseg_mode: '11' }); }
       for (let s; (s = ocrQ.shift());) {
         if (my !== gen) break;
         let o = null;
-        if (worker) try { o = parseSlip((await worker.recognize(s.blob)).data); } catch (e) { /* ใบนี้อ่านไม่ได้ */ }
+        if (worker) try {
+          const en = (await worker.recognize(s.blob)).data;
+          let zh = null;
+          if (!kinds(en.text).length || /\d\.\d\d/.test(en.text) && !thb(en.text)) { // ไม่เจอคำบอกประเภท ลองอ่านภาษาจีน
+            if (!zhw) { zhw = await (await loadOcr()).createWorker('chi_sim'); await zhw.setParameters({ tessedit_pageseg_mode: '11' }); }
+            zh = (await zhw.recognize(s.blob)).data;
+          }
+          o = judge(en, zh);
+        } catch (e) { /* ใบนี้อ่านไม่ได้ */ }
         if (s.st !== 'wait') continue;
-        if (o) { s.amt = o.amt; s.g = o.g; }
+        if (o) { s.amt = o.amt; s.g = o.g; s.why = o.why; }
         s.st = o && o.amt !== '' ? (o.sure ? 'ok' : 'check') : 'none'; s.show(); recon();
       }
     } catch (e) { dead = true; for (const s of slips) if (s.st === 'wait') { s.st = 'none'; s.show(); } show('sMsg', 'อ่านยอดอัตโนมัติไม่ได้ในเครื่องนี้ กรอกยอดเองได้', true); recon(); }
@@ -326,7 +358,7 @@ async function fetchAll(my) {
     }
   }));
   while ((ocrBusy || ocrQ.length) && my === gen) await new Promise(r => setTimeout(r, 300));
-  if (worker) worker.terminate();
+  if (worker) worker.terminate(); if (zhw) zhw.terminate();
 }
 
 /* ---- บันทึก ---- */
